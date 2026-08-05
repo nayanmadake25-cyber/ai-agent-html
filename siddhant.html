@@ -1,0 +1,756 @@
+<!-- saved from url=(0082)file:///C:/Users/Prime/AppData/Local/Temp/bob-artifacts/smart-study-generator.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Study Generator</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      background: #f7f8fa;
+      color: #1f2328;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: #3b82d4;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-icon svg { display: block; }
+    .logo-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1f2328;
+      letter-spacing: -0.3px;
+    }
+    .logo-text span { color: #3b82d4; }
+    .header-badge {
+      font-size: 11px;
+      background: #eef3fc;
+      color: #3b82d4;
+      border: 1px solid #c3d9f7;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-weight: 600;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 40px 24px 32px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1f2328;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span { color: #3b82d4; }
+    .hero p {
+      font-size: 15px;
+      color: #57606a;
+      max-width: 520px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: #3b82d4;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #57606a;
+      margin-top: 2px;
+    }
+
+    /* ── Main Layout ── */
+    .main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 24px;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-icon.blue  { background: #eef3fc; }
+    .card-icon.purple { background: #f0ecfc; }
+    .card-icon.green { background: #ecfaf3; }
+    .card-icon.orange { background: #fff5ec; }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2328;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: #57606a;
+    }
+    .card-body { padding: 20px; }
+
+    /* ── Feature Grid ── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .feature-item {
+      background: #f7f8fa;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .feature-item:hover {
+      border-color: #3b82d4;
+      background: #eef3fc;
+    }
+    .feature-item.active {
+      border-color: #3b82d4;
+      background: #eef3fc;
+    }
+    .feature-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2328;
+      margin-bottom: 3px;
+    }
+    .feature-desc {
+      font-size: 11px;
+      color: #57606a;
+      line-height: 1.5;
+    }
+
+    /* ── Form ── */
+    .form-group { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2328;
+      margin-bottom: 6px;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      border: 1px solid #e5e7eb;
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #1f2328;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #3b82d4;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #e5e7eb;
+      background: #f7f8fa;
+      color: #57606a;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+    .tag:hover, .tag.active {
+      background: #3b82d4;
+      border-color: #3b82d4;
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      background: #3b82d4;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s;
+      font-family: inherit;
+      margin-top: 8px;
+    }
+    .btn-primary:hover { background: #2d6bbf; }
+    .btn-secondary {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #f7f8fa;
+      color: #1f2328;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #e5e7eb;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.13s;
+    }
+    .btn-secondary:hover { background: #eef3fc; border-color: #3b82d4; color: #3b82d4; }
+
+    /* ── Output Preview ── */
+    .output-box {
+      background: #f7f8fa;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 120px;
+      font-size: 13px;
+      color: #57606a;
+      line-height: 1.7;
+    }
+    .output-box.has-content { color: #1f2328; background: #ffffff; }
+
+    .progress-bar-wrap {
+      background: #e5e7eb;
+      border-radius: 10px;
+      height: 6px;
+      margin-top: 10px;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      background: #3b82d4;
+      border-radius: 10px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+    /* ── Tips ── */
+    .tip-list { list-style: none; }
+    .tip-list li {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f1f3;
+      font-size: 13px;
+      color: #57606a;
+      line-height: 1.5;
+      align-items: flex-start;
+    }
+    .tip-list li:last-child { border-bottom: none; }
+    .tip-dot {
+      width: 6px;
+      height: 6px;
+      background: #3b82d4;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* ── AI Chat Panel ── */
+    .chat-panel {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+    }
+    .chat-toggle {
+      width: 52px;
+      height: 52px;
+      background: #3b82d4;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(59,130,212,0.35);
+      transition: background 0.15s;
+    }
+    .chat-toggle:hover { background: #2d6bbf; }
+    .chat-bubble {
+      position: absolute;
+      bottom: 62px;
+      right: 0;
+      width: 320px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+    .chat-bubble.open { display: flex; }
+    .chat-bubble-header {
+      background: #3b82d4;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chat-bubble-title {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .chat-bubble-sub {
+      color: rgba(255,255,255,0.75);
+      font-size: 11px;
+    }
+    .chat-close {
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .chat-messages {
+      flex: 1;
+      min-height: 220px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .msg.bot {
+      background: #f7f8fa;
+      border: 1px solid #e5e7eb;
+      color: #1f2328;
+      align-self: flex-start;
+    }
+    .msg.user {
+      background: #3b82d4;
+      color: #ffffff;
+      align-self: flex-end;
+    }
+    .chat-input-row {
+      display: flex;
+      border-top: 1px solid #e5e7eb;
+      background: #ffffff;
+    }
+    #chatInput {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      color: #1f2328;
+      border-radius: 0;
+    }
+    .chat-send {
+      background: #3b82d4;
+      border: none;
+      padding: 0 16px;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: background 0.13s;
+    }
+    .chat-send:hover { background: #2d6bbf; }
+
+    /* ── Pill notice ── */
+    .ai-notice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef3fc;
+      border: 1px solid #c3d9f7;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #3b82d4;
+      font-weight: 500;
+      margin-bottom: 0;
+    }
+    .ai-notice svg { flex-shrink: 0; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 12px;
+      color: #57606a;
+      border-top: 1px solid #e5e7eb;
+      background: #ffffff;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .main { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" fill="none">
+        <path d="M10 2L3 6v8l7 4 7-4V6L10 2z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path>
+        <path d="M10 2v12M3 6l7 4 7-4" stroke="#fff" stroke-width="1.5"></path>
+      </svg>
+    </div>
+    <span class="logo-text"><span>Smart</span>Study Generator</span>
+  </div>
+  <span class="header-badge">Powered by IBM watsonx</span>
+</header>
+
+
+<section class="hero">
+  <h1>Generate Your <span>Personalised</span> Study Plan</h1>
+  <p>Describe your topic, choose your learning style, and let the AI craft summaries, flashcards, quizzes, and revision schedules — instantly.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Study Modes</div></div>
+    <div class="stat"><div class="stat-num">AI</div><div class="stat-label">Powered by watsonx</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Topics Supported</div></div>
+  </div>
+</section>
+
+
+<div class="main">
+
+  
+  <div>
+
+    
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header">
+        <div class="card-icon blue">
+          <svg width="16" height="16" fill="none">
+            <rect x="1" y="1" width="6" height="6" rx="1.5" stroke="#3b82d4" stroke-width="1.5"></rect>
+            <rect x="9" y="1" width="6" height="6" rx="1.5" stroke="#3b82d4" stroke-width="1.5"></rect>
+            <rect x="1" y="9" width="6" height="6" rx="1.5" stroke="#3b82d4" stroke-width="1.5"></rect>
+            <rect x="9" y="9" width="6" height="6" rx="1.5" stroke="#3b82d4" stroke-width="1.5"></rect>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Choose Study Mode</div>
+          <div class="card-sub">Select how you want to learn</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="feature-grid">
+          <div class="feature-item active">
+            <div class="feature-label">📄 Smart Summary</div>
+            <div class="feature-desc">Concise notes with key concepts highlighted for fast revision.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-label">🃏 Flashcards</div>
+            <div class="feature-desc">Q&amp;A cards designed for spaced repetition learning.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-label">🧩 Quiz Generator</div>
+            <div class="feature-desc">MCQ and short-answer questions to test your knowledge.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-label">🗓 Study Schedule</div>
+            <div class="feature-desc">Personalised revision timetable based on your exam date.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-label">🗺 Mind Map Outline</div>
+            <div class="feature-desc">Hierarchical topic breakdown for visual learners.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-label">💡 Explain Simply</div>
+            <div class="feature-desc">ELI5-style explanations for complex topics.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header">
+        <div class="card-icon purple">
+          <svg width="16" height="16" fill="none">
+            <path d="M2 4h12M2 8h8M2 12h10" stroke="#7c5cd8" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Study Configuration</div>
+          <div class="card-sub">Tell us what you need</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="form-group">
+          <label>Topic / Subject</label>
+          <input type="text" id="topicInput">
+        </div>
+        <div class="form-group">
+          <label>Difficulty Level</label>
+          <div class="tag-row">
+            <span class="tag active">Beginner</span>
+            <span class="tag">Intermediate</span>
+            <span class="tag">Advanced</span>
+            <span class="tag">Expert</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Learning Style</label>
+          <div class="tag-row">
+            <span class="tag active">Visual</span>
+            <span class="tag">Reading/Writing</span>
+            <span class="tag">Kinesthetic</span>
+            <span class="tag">Auditory</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Additional Context (optional)</label>
+          <textarea id="extraNotes"></textarea>
+        </div>
+        <button class="btn-primary">Generate Study Material</button>
+        <div class="progress-bar-wrap" id="progressWrap">
+          <div class="progress-bar-inner" id="progressBar"></div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon green">
+          <svg width="16" height="16" fill="none">
+            <path d="M3 8l3.5 3.5L13 4" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div style="flex:1">
+          <div class="card-title">Generated Study Material</div>
+          <div class="card-sub" id="outputLabel">Waiting for your input…</div>
+        </div>
+        <button class="btn-secondary" id="copyBtn" style="display:none">Copy</button>
+      </div>
+      <div class="card-body">
+        <div class="output-box" id="outputBox">
+          Your generated study material will appear here. Fill in the form above and click <strong>Generate Study Material</strong>.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <div class="sidebar">
+
+    
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon blue">
+          <svg width="16" height="16" fill="none">
+            <circle cx="8" cy="8" r="6" stroke="#3b82d4" stroke-width="1.5"></circle>
+            <path d="M8 7v4M8 5v.5" stroke="#3b82d4" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="card-title">AI Study Assistant</div>
+      </div>
+      <div class="card-body">
+        <div class="ai-notice">
+          <svg width="14" height="14" fill="none">
+            <circle cx="7" cy="7" r="6" stroke="#3b82d4" stroke-width="1.4"></circle>
+            <path d="M7 4.5v3.5M7 9.5v.3" stroke="#3b82d4" stroke-width="1.4" stroke-linecap="round"></path>
+          </svg>
+          IBM watsonx Orchestrate is connected. Use the chat button to ask follow-up questions.
+        </div>
+        <p style="font-size:13px;color:#57606a;margin-top:12px;line-height:1.6">
+          The floating chat icon (bottom-right) connects you to your watsonx AI agent for deeper explanations, exam tips, and personalised guidance.
+        </p>
+      </div>
+    </div>
+
+    
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon orange">
+          <svg width="16" height="16" fill="none">
+            <path d="M8 2v2M8 12v2M2 8h2M12 8h2" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"></path>
+            <circle cx="8" cy="8" r="3" stroke="#f97316" stroke-width="1.5"></circle>
+          </svg>
+        </div>
+        <div class="card-title">How It Works</div>
+      </div>
+      <div class="card-body">
+        <ol style="padding-left:18px;font-size:13px;color:#57606a;line-height:1.9">
+          <li>Choose a <strong>study mode</strong> above</li>
+          <li>Enter your <strong>topic</strong> and set difficulty</li>
+          <li>Add optional <strong>notes or context</strong></li>
+          <li>Hit <strong>Generate</strong> — the AI does the rest</li>
+          <li>Ask follow-ups via the <strong>chat widget</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon green">
+          <svg width="16" height="16" fill="none">
+            <path d="M8 1a5 5 0 0 1 2 9.58V12H6v-1.42A5 5 0 0 1 8 1z" stroke="#22c55e" stroke-width="1.5"></path>
+            <path d="M6 13h4M6.5 15h3" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="card-title">Study Tips</div>
+      </div>
+      <div class="card-body">
+        <ul class="tip-list">
+          <li><span class="tip-dot"></span>Use spaced repetition — review material after 1, 3, 7, and 14 days.</li>
+          <li><span class="tip-dot"></span>The Pomodoro technique: 25 min focus, 5 min break.</li>
+          <li><span class="tip-dot"></span>Teach what you learn — explaining concepts cements memory.</li>
+          <li><span class="tip-dot"></span>Pair flashcards with active recall, not passive re-reading.</li>
+          <li><span class="tip-dot"></span>Sleep consolidates memory — never cram the night before.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-bubble" id="chatBubble">
+    <div class="chat-bubble-header">
+      <div>
+        <div class="chat-bubble-title">Study AI Assistant</div>
+        <div class="chat-bubble-sub">Powered by IBM watsonx Orchestrate</div>
+      </div>
+      <button class="chat-close">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Hi! I'm your Study AI. Ask me anything about your topic, and I'll help you understand it better.</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput">
+      <button class="chat-send">Send</button>
+    </div>
+  </div>
+  <button class="chat-toggle" title="Open AI Chat">
+    <svg width="22" height="22" fill="none">
+      <path d="M4 4h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H7l-4 3V5a1 1 0 0 1 1-1z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path>
+    </svg>
+  </button>
+</div>
+
+
+<footer>
+  <div style="border-top:1px solid #e5e7eb;padding-top:14px;color:#57606a;font-size:12px">
+    Made with <span style="color:#3b82d4;font-weight:600">IBM Bob</span>
+  </div>
+</footer>
+
+
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "67312f42132f430fab82b85e4c7436d9_028b4941-8a75-4614-8f8f-08f119c18c1b",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/67312f42132f430fab82b85e4c7436d9:028b4941-8a75-4614-8f8f-08f119c18c1b::",
+    chatOptions: {
+        agentId: "19557e44-e352-476a-83f9-35669f3c3dba", 
+    }
+  };
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+        wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);                     
+</script>
+
+
+</body></html>
